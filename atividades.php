@@ -1,109 +1,130 @@
 <?php
-$trilha = $atividades_trilha ?? null;
+declare(strict_types=1);
 
-if ($trilha === null) {
-    return;
+/**
+ * Dados fictícios do protótipo. Serão substituídos por consultas ao banco em F4.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function trilhas_com_atividades_exemplo(): array
+{
+    return [
+        [
+            'id' => 1,
+            'nome' => 'Desenvolvimento Web',
+            'nivel' => 'Iniciante',
+            'area_id' => 1,
+            'area_nome' => 'Desenvolvimento de software',
+            'descricao' => 'Aprenda a criar páginas para a web do zero, usando HTML, CSS e JavaScript.',
+            'atividades' => [
+                [
+                    'id' => 1,
+                    'posicao' => 1,
+                    'titulo' => 'Fundamentos da tecnologia',
+                    'descricao' => 'Descubra o que é tecnologia e como ela está presente no seu dia a dia.',
+                    'concluida' => true,
+                ],
+                [
+                    'id' => 2,
+                    'posicao' => 2,
+                    'titulo' => 'Introdução à programação',
+                    'descricao' => 'Entenda o que é um algoritmo e comece a pensar como um programador.',
+                    'concluida' => true,
+                ],
+                [
+                    'id' => 3,
+                    'posicao' => 3,
+                    'titulo' => 'HTML',
+                    'descricao' => 'Estruture páginas com títulos, textos, listas e links.',
+                    'concluida' => false,
+                ],
+                [
+                    'id' => 4,
+                    'posicao' => 4,
+                    'titulo' => 'CSS',
+                    'descricao' => 'Deixe as páginas mais bonitas com cores, espaçamentos e layouts.',
+                    'concluida' => false,
+                ],
+                [
+                    'id' => 5,
+                    'posicao' => 5,
+                    'titulo' => 'JavaScript',
+                    'descricao' => 'Adicione interações e respostas às ações de quem usa a página.',
+                    'concluida' => false,
+                ],
+                [
+                    'id' => 6,
+                    'posicao' => 6,
+                    'titulo' => 'Primeiro projeto web',
+                    'descricao' => 'Reúna tudo o que aprendeu e crie sua primeira página completa.',
+                    'concluida' => false,
+                ],
+            ],
+        ],
+    ];
 }
 
-$progresso = calcular_progresso_atividades($trilha);
-$pendentes = atividades_pendentes($trilha);
-$concluidas = atividades_concluidas($trilha);
-?>
-<main id="conteudo" class="conteudo" tabindex="-1" data-pagina-atividades
-      data-total="<?php echo $progresso['total']; ?>"
-      data-concluidas="<?php echo $progresso['concluidas']; ?>">
-    <section class="container atividades-pagina" aria-labelledby="titulo-atividades">
-        <a class="link-voltar" href="index.php?pagina=painel"><span aria-hidden="true">&larr;</span> Meu painel</a>
+/**
+ * Busca uma trilha fictícia (com atividades ordenadas) pelo identificador.
+ *
+ * @return array<string, mixed>|null
+ */
+function trilha_com_atividades_por_id(int $id): ?array
+{
+    foreach (trilhas_com_atividades_exemplo() as $trilha) {
+        if ($trilha['id'] === $id) {
+            usort($trilha['atividades'], function (array $a, array $b): int {
+                return $a['posicao'] <=> $b['posicao'];
+            });
 
-        <header class="atividades-cabecalho">
-            <div class="atividades-cabecalho__meta">
-                <a class="atividades-cabecalho__area" href="index.php?pagina=area&amp;id=<?php echo $trilha['area_id']; ?>"><?php echo $trilha['area_nome']; ?></a>
-                <span class="badge"><?php echo $trilha['nivel']; ?></span>
-            </div>
-            <h1 id="titulo-atividades">Atividades: <?php echo $trilha['nome']; ?></h1>
-            <p class="atividades-cabecalho__descricao"><?php echo $trilha['descricao']; ?></p>
-        </header>
+            return $trilha;
+        }
+    }
 
-        <div class="progresso-card">
-            <div class="progresso-card__topo">
-                <span class="progresso-card__titulo" id="rotulo-progresso">Seu progresso</span>
-                <span class="progresso-card__valor" data-progresso-texto><?php echo $progresso['concluidas'] . ' de ' . $progresso['total'] . ' concluídas (' . $progresso['percentual'] . '%)'; ?></span>
-            </div>
-            <div class="barra-progresso" role="progressbar" aria-labelledby="rotulo-progresso"
-                 aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?php echo $progresso['percentual']; ?>"
-                 aria-valuetext="<?php echo $progresso['concluidas'] . ' de ' . $progresso['total'] . ' atividades concluídas'; ?>"
-                 data-barra-progresso>
-                <span class="barra-progresso__preenchimento" style="width: <?php echo $progresso['percentual']; ?>%" data-barra-preenchimento></span>
-            </div>
-        </div>
+    return null;
+}
 
-        <div class="alerta alerta--sucesso" role="status" aria-live="polite" tabindex="-1" data-alerta-atividade hidden>
-            <span class="alerta__icone" aria-hidden="true">&#10003;</span>
-            <p data-alerta-atividade-texto>Ótimo! Atividade concluída.</p>
-        </div>
+/**
+ * Calcula o resumo de progresso de uma trilha fictícia.
+ *
+ * @param array<string, mixed> $trilha
+ * @return array{total: int, concluidas: int, pendentes: int, percentual: int}
+ */
+function calcular_progresso_atividades(array $trilha): array
+{
+    $total = count($trilha['atividades']);
+    $concluidas = count(atividades_concluidas($trilha));
 
-        <div class="atividades-grade">
-            <section class="atividades-secao" aria-labelledby="titulo-pendentes">
-                <div class="atividades-secao__cabecalho">
-                    <h2 id="titulo-pendentes">Pendentes</h2>
-                    <span class="badge" data-contagem-pendentes
-                          aria-label="<?php echo $progresso['pendentes'] . ' atividades pendentes'; ?>"><?php echo $progresso['pendentes']; ?></span>
-                </div>
+    return [
+        'total' => $total,
+        'concluidas' => $concluidas,
+        'pendentes' => $total - $concluidas,
+        'percentual' => $total > 0 ? (int) round(($concluidas / $total) * 100) : 0,
+    ];
+}
 
-                <ul class="lista-atividades" id="lista-pendentes" data-lista-pendentes<?php if ($progresso['pendentes'] === 0) echo ' hidden'; ?>>
-                    <?php foreach ($pendentes as $atividade): ?>
-                        <li class="atividade-item" data-atividade
-                            data-atividade-id="<?php echo $atividade['id']; ?>"
-                            data-atividade-posicao="<?php echo $atividade['posicao']; ?>"
-                            data-atividade-titulo="<?php echo $atividade['titulo']; ?>">
-                            <div class="atividade-item__conteudo">
-                                <span class="atividade-item__numero" aria-hidden="true"><?php echo $atividade['posicao']; ?></span>
-                                <div>
-                                    <h3 class="atividade-item__titulo"><?php echo $atividade['titulo']; ?></h3>
-                                    <p class="atividade-item__descricao"><?php echo $atividade['descricao']; ?></p>
-                                </div>
-                            </div>
+/**
+ * Lista as atividades concluídas de uma trilha fictícia.
+ *
+ * @param array<string, mixed> $trilha
+ * @return array<int, array<string, mixed>>
+ */
+function atividades_concluidas(array $trilha): array
+{
+    return array_values(array_filter($trilha['atividades'], function (array $atividade): bool {
+        return !empty($atividade['concluida']);
+    }));
+}
 
-                            <form class="atividade-item__form" method="post" action="#" data-formulario-atividade>
-                                <!-- Protótipo visual: o token CSRF será incluído quando o backend de F4 existir. -->
-                                <input type="hidden" name="atividade_id" value="<?php echo $atividade['id']; ?>">
-                                <button class="btn btn-primary btn-sm" type="submit">
-                                    Marcar como concluída<span class="visualmente-oculto">: <?php echo $atividade['titulo']; ?></span>
-                                </button>
-                            </form>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-
-                <p class="atividades-vazio" data-pendentes-vazio<?php if ($progresso['pendentes'] > 0) echo ' hidden'; ?>>
-                    Você concluiu todas as atividades desta trilha! Parabéns!
-                </p>
-            </section>
-
-            <aside class="atividades-secao atividades-secao--concluidas" aria-labelledby="titulo-concluidas">
-                <div class="atividades-secao__cabecalho">
-                    <h2 id="titulo-concluidas">Concluídas</h2>
-                    <span class="badge badge--sucesso" data-contagem-concluidas
-                          aria-label="<?php echo $progresso['concluidas'] . ' atividades concluídas'; ?>"><?php echo $progresso['concluidas']; ?></span>
-                </div>
-
-                <ul class="lista-concluidas" id="lista-concluidas" data-lista-concluidas>
-                    <?php foreach ($concluidas as $atividade): ?>
-                        <li class="atividade-concluida" data-posicao="<?php echo $atividade['posicao']; ?>">
-                            <span class="atividade-concluida__check" aria-hidden="true">&#10003;</span>
-                            <span><span class="visualmente-oculto">Concluída: </span><?php echo $atividade['posicao'] . '. ' . $atividade['titulo']; ?></span>
-                        </li>
-                    <?php endforeach; ?>
-                </ul>
-            </aside>
-        </div>
-
-        <aside class="dica-prototipo" aria-labelledby="dica-atividades">
-            <h2 id="dica-atividades">Prévia do protótipo</h2>
-            <p>
-                Esta página simula uma conta logada com a trilha <strong>Desenvolvimento Web</strong> já iniciada.
-                Ao marcar uma atividade, o progresso é atualizado apenas na tela e não fica salvo ao recarregar.
-            </p>
-        </aside>
-    </section>
-</main>
+/**
+ * Lista as atividades pendentes de uma trilha fictícia.
+ *
+ * @param array<string, mixed> $trilha
+ * @return array<int, array<string, mixed>>
+ */
+function atividades_pendentes(array $trilha): array
+{
+    return array_values(array_filter($trilha['atividades'], function (array $atividade): bool {
+        return empty($atividade['concluida']);
+    }));
+}
