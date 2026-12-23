@@ -64,3 +64,4 @@ $rotulo_total = $total === 1 ? '1 área' : $total . ' áreas';
         <?php endif; ?>
     </section>
 </main>
+
