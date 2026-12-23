@@ -69,3 +69,4 @@ $rotulo_total = $total === 1 ? '1 trilha' : $total . ' trilhas';
         <?php endif; ?>
     </section>
 </main>
+
