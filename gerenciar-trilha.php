@@ -98,3 +98,4 @@ $paragrafos = texto_em_lista((string) $trilha['descricao']);
         </p>
     </section>
 </main>
+
