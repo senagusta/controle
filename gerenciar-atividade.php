@@ -81,3 +81,4 @@ $paragrafos = texto_em_lista((string) $atividade['descricao']);
         </p>
     </section>
 </main>
+
