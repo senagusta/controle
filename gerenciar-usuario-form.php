@@ -95,3 +95,4 @@ $tem_erro_confirmacao = isset($erros['senha_confirmacao']);
         </div>
     </section>
 </main>
+
