@@ -7,7 +7,7 @@ Regras:
 - Tarefa concluída = 1 commit pequeno com mensagem clara.
 - Não pule para a próxima fase antes de fechar a anterior.
 - Convenções, tecnologias e testes obrigatórios estão em `AGENTS.md`.
-- Nenhuma tarefa abaixo está implementada ainda.
+- As tarefas concluídas estão marcadas com `[x]` conforme avança a implementação.
 
 Legenda: `[ ]` a fazer · `[x]` concluída
 
@@ -15,16 +15,16 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 0 — Preparação do ambiente
 
-- [ ] **0.1 Verificar PHP e MySQL**
+- [x] **0.1 Verificar PHP e MySQL**
   Rodar `php -v` (esperado 8.2+) e iniciar MySQL no painel do XAMPP.
   **Pronto quando:** os dois comandos respondem sem erro e o Apache serve
   `http://localhost/controle/`.
 
-- [ ] **0.2 Criar o banco `techpath`**
+- [x] **0.2 Criar o banco `controle`**
   Criar no phpMyAdmin com `utf8mb4_unicode_ci`.
-  **Pronto quando:** `SHOW DATABASES;` lista `techpath`.
+  **Pronto quando:** `SHOW DATABASES;` lista `controle`.
 
-- [ ] **0.3 Criar `.gitignore`**
+- [x] **0.3 Criar `.gitignore`**
   Ignorar `config/local.php`, logs, dumps (`*.sql.gz`, `database/dump-*`), pastas de editor.
   **Pronto quando:** `git status` não mostra `config/local.php` mesmo depois do passo 0.4.
 
@@ -76,31 +76,31 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 2 — F1: Cadastro e autenticação
 
-- [ ] **2.1 Helpers básicos em `app/helpers.php`**
+- [x] **2.1 Helpers básicos em `app/helpers.php`**
   `e()`, `redirecionar()`, `csrf_token()`, `csrf_validar()`, `flash()`.
   **Pronto quando:** `php -l` passa e um teste manual comprova que `e('<b>')` não gera HTML.
 
-- [ ] **2.2 View de cadastro**
+- [x] **2.2 View de cadastro**
   Formulário com nome, e-mail, senha e confirmação, com `label`, `required` e token CSRF.
   **Pronto quando:** `/index.php?pagina=cadastro` abre pelo roteador e mostra os campos.
 
-- [ ] **2.3 Processar cadastro**
+- [x] **2.3 Processar cadastro**
   Validação server-side (nome, e-mail válido, senha mínima, confirmação igual),
   bloqueio de e-mail repetido, `password_hash` e inserção via prepared statement.
   **Pronto quando:** cadastro válido cria a linha em `usuarios` com hash; dados inválidos
   mostram mensagem e nada é inserido (testar com o mesmo e-mail duas vezes).
 
-- [ ] **2.4 View de login**
+- [x] **2.4 View de login**
   Formulário e-mail + senha, com CSRF e link para cadastro.
   **Pronto quando:** `/index.php?pagina=login` abre e o formulário envia por POST.
 
-- [ ] **2.5 Processar login e logout**
+- [x] **2.5 Processar login e logout**
   `password_verify`, `session_regenerate_id(true)`, mensagem genérica em caso de erro,
   logout com `session_destroy()`.
   **Pronto quando:** login válido entra no painel; senha errada volta com erro genérico;
   após logout, o painel volta a exigir login.
 
-- [ ] **2.6 Proteger páginas internas**
+- [x] **2.6 Proteger páginas internas**
   Função `exigir_login()` chamada nas páginas de trilhas, atividades e painel.
   **Pronto quando:** abrir `/index.php?pagina=painel` deslogado redireciona para o login,
   e após entrar volta a funcionar.
@@ -109,11 +109,11 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 3 — F2: Catálogo de áreas
 
-- [ ] **3.1 Listar áreas**
+- [x] **3.1 Listar áreas**
   Consulta em `app/areas.php`, exibição em `views/areas.php` com nome e descrição curta.
-  **Pronto quando:** a lista mostra as 3 áreas do seed, com texto escapado.
+  **Pronto quando:** a lista mostra as 6 áreas do seed, com texto escapado.
 
-- [ ] **3.2 Detalhe da área**
+- [x] **3.2 Detalhe da área**
   `index.php?pagina=area&id=N` com busca por id validado.
   **Pronto quando:** id válido mostra nome e descrição completa; id inexistente
   retorna uma página 404 amigável (não um erro do PHP).
@@ -122,21 +122,21 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 4 — F3: Catálogo e seleção de trilhas
 
-- [ ] **4.1 Listar trilhas**
+- [x] **4.1 Listar trilhas**
   Nome, descrição curta e nível de dificuldade.
   **Pronto quando:** a página lista as trilhas do seed e o nível aparece legível.
 
-- [ ] **4.2 Detalhe da trilha**
+- [x] **4.2 Detalhe da trilha**
   Mostra nome, descrição, nível e a sequência de atividades **na ordem da `posicao`**,
   com botão "Iniciar trilha".
   **Pronto quando:** a trilha de exemplo lista as 6 atividades na ordem correta.
 
-- [ ] **4.3 Iniciar trilha**
+- [x] **4.3 Iniciar trilha**
   POST com CSRF que grava em `usuario_trilhas`; se já existir, não duplica.
   **Pronto quando:** iniciar duas vezes mantém apenas 1 linha e a página indica
   "trilha já iniciada". Deslogado, a ação é negada.
 
-- [ ] **4.4 "Minhas trilhas"**
+- [x] **4.4 "Minhas trilhas"**
   Lista apenas as trilhas iniciadas pelo usuário logado.
   **Pronto quando:** dois usuários diferentes veem listas diferentes (RN11).
 
@@ -144,13 +144,13 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 5 — F4: Atividades e conclusão
 
-- [ ] **5.1 Página de atividades da trilha**
+- [x] **5.1 Página de atividades da trilha**
   Acessível só se a trilha foi iniciada; separa **concluídas** e **pendentes**.
   **Pronto quando:** trilha não iniciada é bloqueada (RN12) e a ordem da sequência é respeitada.
 
-- [ ] **5.2 Marcar atividade como concluída**
+- [x] **5.2 Marcar atividade como concluída**
   POST + CSRF, valida que a atividade pertence a uma trilha iniciada pelo usuário
-  e grava em `atividade_conclusoes` sem duplicar.
+  e grava em `atividades_concluidas` sem duplicar.
   **Pronto quando:** marcar atualiza a lista na hora; tentar marcar atividade de trilha
   não iniciada é negado; recarregar/sair e entrar mantém a conclusão (RN08).
 
@@ -162,21 +162,21 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 6 — F5: Painel de progresso
 
-- [ ] **6.1 Listar trilhas iniciadas com contagens**
+- [x] **6.1 Listar trilhas iniciadas com contagens**
   Concluídas, pendentes e total por trilha.
   **Pronto quando:** os números batem com a tabela de conclusões do usuário logado.
 
-- [ ] **6.2 Calcular e exibir a porcentagem**
+- [x] **6.2 Calcular e exibir a porcentagem**
   `concluidas / total * 100`, arredondada, com barra de progresso visual.
   **Pronto quando:** 0%, 50% e 100% aparecem corretamente e o cálculo não quebra
   com trilha sem atividades (evitar divisão por zero).
 
-- [ ] **6.3 Mostrar a próxima atividade pendente**
+- [x] **6.3 Mostrar a próxima atividade pendente**
   Primeira atividade não concluída, na ordem da `posicao`.
   **Pronto quando:** após concluir a primeira, o painel aponta a segunda;
   com tudo concluído, mostra mensagem de trilha finalizada.
 
-- [ ] **6.4 Atualização após conclusão**
+- [x] **6.4 Atualização após conclusão**
   Redirecionar após o POST (evita reenvio) e exibir mensagem de sucesso.
   **Pronto quando:** concluir uma atividade e voltar ao painel mostra o novo percentual
   sem precisar de F5 manual (RN10).
@@ -185,29 +185,82 @@ Legenda: `[ ]` a fazer · `[x]` concluída
 
 ## Fase 7 — Qualidade e entrega
 
-- [ ] **7.1 Revisão de segurança**
+- [x] **7.1 Revisão de segurança**
   Conferir: todo SQL com prepared statement, toda saída com `e()`, todo POST com CSRF,
   toda página interna com `exigir_login()`, nenhum segredo versionado.
   **Pronto quando:** a revisão é feita item por item e os problemas são corrigidos.
 
-- [ ] **7.2 Responsividade e acessibilidade básica**
+- [x] **7.2 Responsividade e acessibilidade básica**
   Testar em 360px e desktop; labels associados; contraste legível; foco visível.
   **Pronto quando:** nenhuma rolagem horizontal em 360px e o formulário é navegável por Tab.
 
-- [ ] **7.3 `README.md` de instalação**
+- [x] **7.3 `README.md` de instalação**
   Como criar o banco, importar `schema.sql`/`seed.sql`, configurar `local.php` e abrir o app.
   **Pronto quando:** outra pessoa consegue seguir o passo a passo do zero sem ajuda.
 
-- [ ] **7.4 Checklist final do MVP**
+- [x] **7.4 Checklist final do MVP**
   Percorrer o critério de sucesso do `PRODUCT.md` (criar conta → explorar áreas →
   iniciar trilha → concluir atividades → ver progresso).
   **Pronto quando:** todos os 6 passos funcionam em sequência com um usuário novo.
 
 ---
 
-## Decisões pendentes (perguntar antes de implementar)
+## Fase 8 — CRUDs das entidades independentes
 
-1. Um estudante pode ter **várias trilhas** iniciadas ao mesmo tempo? (a F5 fala em plural)
-2. O botão "Iniciar trilha" pode ser desfeito? Se sim, o progresso é apagado?
-3. Quem cadastra áreas/trilhas/atividades? Nesta versão, apenas o `seed.sql`?
-4. A trilha exige concluir uma atividade por vez (bloquear a próxima) ou permite qualquer ordem?
+- [x] **8.1 CRUD de `usuarios`**
+  Lista clicável para detalhes, ícones de editar/excluir no fim de cada linha,
+  botão "Novo Usuário" no topo à direita e link "Usuários" na navbar.
+  Senha obrigatória na criação e opcional na edição; `senha_hash` nunca é exibido.
+  **Pronto quando:** criar, editar (com e sem troca de senha) e excluir funcionam com
+  validação no servidor, CSRF e confirmação antes de excluir.
+
+- [x] **8.2 CRUD de `areas`**
+  Lista clicável para detalhes com todos os atributos, ícones de editar/excluir no fim
+  de cada linha, botão "Nova Área" no topo à direita e link "Gerenciar áreas" na navbar.
+  **Pronto quando:** criar, editar e excluir funcionam com validação no servidor, CSRF,
+  confirmação e aviso sobre a cascata de trilhas/atividades.
+
+- [x] **8.3 Revisão dos CRUDs**
+  Testar caminhos válidos e inválidos, id inexistente, acesso sem login, token CSRF
+  ausente, 360px e desktop.
+  **Pronto quando:** nenhum erro PHP no log, nenhuma rolagem horizontal em 360px e
+  nenhum segredo no `git diff`.
+
+---
+
+## Fase 9 — CRUDs das entidades dependentes de catálogo
+
+- [x] **9.1 CRUD de `trilhas`**
+  Lista clicável para detalhes com todos os atributos (`area_id, nome, descricao, nivel,
+  duracao, icone, tags`), ícones de editar/excluir no fim de cada linha, botão
+  "Nova Trilha" no topo à direita e link "Gerenciar trilhas" na navbar.
+  **Pronto quando:** criar, editar e excluir funcionam com validação da área pai,
+  nível válido, CSRF, confirmação e aviso sobre a cascata de atividades/progresso.
+
+- [x] **9.2 CRUD de `atividades`**
+  Lista clicável para detalhes com todos os atributos (`trilha_id, posicao, titulo,
+  descricao`), ícones de editar/excluir no fim de cada linha, botão "Nova Atividade"
+  no topo à direita e link "Gerenciar atividades" na navbar.
+  **Pronto quando:** criar, editar e excluir funcionam com validação da trilha pai,
+  posição única por trilha, CSRF, confirmação e aviso sobre a cascata de conclusões.
+
+- [x] **9.3 Revisão dos CRUDs dependentes**
+  Testar caminhos válidos e inválidos, FK pai inexistente, posição duplicada, id
+  inexistente, acesso sem login, CSRF ausente, 360px e desktop.
+  **Pronto quando:** nenhum erro PHP no log, nenhuma rolagem horizontal em 360px e
+  nenhum segredo no `git diff`.
+
+---
+
+## Fase 10 — Refatoração OO incremental
+
+- [x] **10.1 Preparação**
+  Atualizar `AGENTS.md`/`PLANO.md` para permitir OO incremental (classes `PascalCase`,
+  métodos `snake_case`, sem namespaces/Composer) mantendo as regras de segurança.
+  **Pronto quando:** a convenção está documentada e a estrutura prevista está no `AGENTS.md`.
+
+- [x] **10.2 Base técnica (conexão + enum)**
+  Criar `Conexao` (PDO reutilizado) e `NivelTrilha` (enum com rótulo/classe/opções),
+  mantendo `db()` e as funções de nível como fachadas compatíveis.
+  **Pronto quando:** `php -l` passa, o catálogo/CRUD de trilhas continuam funcionando
+  e nenhuma consulta usa SQL sem prepared statement.
