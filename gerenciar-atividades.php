@@ -61,3 +61,4 @@ $rotulo_total = $total === 1 ? '1 atividade' : $total . ' atividades';
         <?php endif; ?>
     </section>
 </main>
+
